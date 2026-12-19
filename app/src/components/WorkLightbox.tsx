@@ -107,7 +107,7 @@ export function WorkLightbox({
 
         <div
           className={`relative w-full overflow-hidden bg-white flex items-center justify-center ${activeWork.section === 'grid'
-            ? 'max-w-[520px] aspect-square'
+            ? 'max-w-[520px] max-h-[68vh]'
             : 'max-w-[680px] max-h-[68vh]'
             }`}
         >
@@ -119,7 +119,7 @@ export function WorkLightbox({
               onError={() => setImageFailed(true)}
               className={
                 activeWork.section === 'grid'
-                  ? 'h-full w-full object-cover scale-[1.06] mix-blend-multiply'
+                  ? 'max-h-[68vh] w-auto max-w-full object-contain mix-blend-multiply'
                   : `max-h-[68vh] w-auto max-w-full object-contain ${activeWork.cropScale ?? ''}`
               }
             />
