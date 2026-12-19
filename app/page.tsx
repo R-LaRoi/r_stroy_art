@@ -77,8 +77,8 @@ export default function App() {
         />
       </main>
 
-      <footer className="mx-auto max-w-[460px] px-6 sm:px-0 py-14 flex items-center justify-between text-xs sm:text-[13px] text-neutral-500 border-t border-neutral-200/80 mt-10">
-        <span>Rachel Stroy</span>
+      <footer className="mx-auto max-w-[460px] px-6 sm:px-0 py-14 flex items-center justify-between font-serif text-xs sm:text-[13px] text-neutral-500 border-t border-neutral-200/80 mt-10">
+        <span>RACHEL STROY</span>
         <span className="tabular-nums">est. 2020</span>
       </footer>
 

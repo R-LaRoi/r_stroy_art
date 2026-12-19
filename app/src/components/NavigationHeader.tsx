@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
 interface NavigationHeaderProps {
@@ -30,7 +32,9 @@ export function NavigationHeader({ onAboutClick }: NavigationHeaderProps) {
     let rafId = 0;
 
     const updateProgress = () => {
-      const raw = Math.min(Math.max(window.scrollY / SCROLL_DISTANCE, 0), 1);
+      const scrollY =
+        window.scrollY || document.documentElement.scrollTop || 0;
+      const raw = Math.min(Math.max(scrollY / SCROLL_DISTANCE, 0), 1);
       // Gentle ease-out curve for the shrink transition
       const eased = reducedMotion ? (raw > 0.25 ? 1 : 0) : 1 - Math.pow(1 - raw, 2.2);
       setProgress(eased);
@@ -69,11 +73,11 @@ export function NavigationHeader({ onAboutClick }: NavigationHeaderProps) {
         aria-label="Primary navigation"
         className="fixed inset-x-0 top-0 z-40 pointer-events-none text-white mix-blend-difference"
       >
-        <div className="relative flex items-center justify-between px-5 sm:px-8 md:px-10 h-14 sm:h-16">
+        <div className="relative flex items-center justify-between px-4 sm:px-8 md:px-10 h-14 sm:h-16">
           <button
             type="button"
             onClick={handleScrollTop}
-            className="pointer-events-auto text-sm sm:text-[10px] tracking-[0.01em] whitespace-nowrap shrink-0 cursor-pointer hover:opacity-65 transition-opacity duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="pointer-events-auto font-serif text-[11px] sm:text-[15px] tracking-[0.02em] whitespace-nowrap shrink-0 cursor-pointer hover:opacity-65 transition-opacity duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             est. 2020
           </button>
@@ -81,7 +85,7 @@ export function NavigationHeader({ onAboutClick }: NavigationHeaderProps) {
           <button
             type="button"
             onClick={onAboutClick}
-            className="pointer-events-auto text-sm sm:text-[10px] tracking-[0.01em] whitespace-nowrap shrink-0 cursor-pointer hover:opacity-65 transition-opacity duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="pointer-events-auto font-serif text-[11px] sm:text-[15px] tracking-[0.02em] whitespace-nowrap shrink-0 cursor-pointer hover:opacity-65 transition-opacity duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             About
           </button>

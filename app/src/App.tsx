@@ -81,9 +81,9 @@ export default function App() {
         />
       </main>
 
-      <footer className="mx-auto w-[85%] sm:w-full max-w-[390px] px-2 sm:px-0 py-14 flex items-center justify-between text-xs sm:text-[13px] text-neutral-500 border-t border-neutral-200/80 mt-10">
+      <footer className="mx-auto w-[85%] sm:w-full max-w-[390px] px-2 sm:px-0 py-14 flex items-center justify-between font-serif text-xs sm:text-[13px] text-neutral-500 border-t border-neutral-200/80 mt-10">
         <span>RACHEL STROY</span>
-        <span className="tabular-nums">est. 2023</span>
+        <span className="tabular-nums">est. 2020</span>
       </footer>
 
       {/* Atmospheric bottom fade echoing the editorial template */}
