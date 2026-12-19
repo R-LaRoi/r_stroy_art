@@ -1,0 +1,181 @@
+.mobile-hero {
+
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #111;
+}
+
+.mobile-hero__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #111;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-hero__username {
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mobile-hero__avatar-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.mobile-hero__avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background-color: #e5e5e5;
+  background-size: cover;
+  background-position: center;
+}
+
+.mobile-hero__handle {
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.mobile-hero__stats {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin-top: 14px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat__value {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.stat__label {
+  font-size: 12px;
+  color: #777;
+}
+
+.mobile-hero__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0 16px;
+}
+
+.btn {
+  flex: 1;
+  max-width: 260px;
+  padding: 8px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  color: #111;
+}
+
+.icon-btn--bordered {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.mobile-hero__bio-placeholder {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.mobile-hero__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 12px 0;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.tab--active {
+  color: #111;
+  border-top: 2px solid #111;
+  margin-top: -1px;
+}
+
+.mobile-hero__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+}
+
+.grid-item {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #ddd;
+}
+
+.grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.grid-item__placeholder {
+  width: 100%;
+  height: 100%;
+  background: #d9d9d9;
+}
+
+.grid-item__cta {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #6a5cff, #ff5ca8, #ffd15c);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.grid-item__cta-icon {
+  font-size: 20px;
+}
