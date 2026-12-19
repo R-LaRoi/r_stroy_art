@@ -65,13 +65,17 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
 
         <div className="mt-7 space-y-4 text-[16px] leading-[1.65] text-neutral-700">
           <p>
-            An independent photographic archive dedicated to slow, cameraless
-            printmaking — cyanotype photograms, botanical anthotypes, emulsion
-            lifts, and torn paper studies gathered between seasons.
+            Rachel Stroy&apos;s practice stems from deep, steady gazes into the
+            invisible spaces of urban and rural African-Americana. Stroy creates
+            an aesthetic vernacular for forgotten black life and nuance
+            complicated storied pasts of incarceration, injustice, and
+            displacement.
           </p>
           <p>
-            Each sequence is arranged as a quiet dialogue between raw material
-            fragments in the upper index and full-bleed contact plates below.
+            Her current body of work, Thirty Thousand Five Sixty-Two, is
+            composed of 30 large scale drawings depicting black men of various
+            ages, disfigured by varying states of incarceration and
+            imprisonment.
           </p>
         </div>
 

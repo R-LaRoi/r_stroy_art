@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Daubenton", Georgia, "Times New Roman", serif;
+  --font-display: "Boldonse", system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.boldonse-regular {
+  font-family: "Boldonse", system-ui;
+  font-weight: 400;
+  font-style: normal;
 }
 
 @layer base {

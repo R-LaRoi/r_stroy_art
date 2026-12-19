@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ArchiveWork } from '../data/archiveWorks';
 import { ArchivalPlateSvg } from './ArchivalPlateSvg';
 
@@ -8,20 +8,68 @@ interface ArchiveGridProps {
   paused?: boolean;
 }
 
-/**
- * Staggered rotation pattern: each calm interval rotates 2 or 3 tiles at a time
- * (never all 6 simultaneously) so all 6 images remain visible without duplicates.
- */
-const ROTATION_GROUPS: number[][] = [
-  [0, 3, 4],
-  [1, 5],
-  [0, 2, 5],
-  [2, 3],
-  [1, 4, 5],
-  [0, 4],
-];
+const GRID_TILE_COUNT = 9;
+const ROTATION_INTERVAL_MS = 1000;
 
-const ROTATION_INTERVAL_MS = 2000;
+function getUniqueWorkIndices(works: ArchiveWork[]) {
+  const seenImages = new Set<string>();
+
+  return works.reduce<number[]>((indices, work, index) => {
+    const imageKey = work.imageSrc ?? work.id;
+    if (seenImages.has(imageKey)) return indices;
+
+    seenImages.add(imageKey);
+    indices.push(index);
+    return indices;
+  }, []);
+}
+
+function shuffle<T>(items: T[]) {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function findReplacementOrder(
+  slots: number[],
+  slotOrder: number[],
+  candidates: number[],
+  position = 0,
+): number[] | null {
+  if (position === slots.length) return [];
+
+  for (const candidate of shuffle(candidates)) {
+    if (candidate === slotOrder[slots[position]]) continue;
+
+    const remaining = candidates.filter((index) => index !== candidate);
+    const rest = findReplacementOrder(slots, slotOrder, remaining, position + 1);
+    if (rest) return [candidate, ...rest];
+  }
+
+  return null;
+}
+
+function getNextSlotOrder(slotOrder: number[], uniqueWorkIndices: number[]) {
+  const updateCount = Math.min(2 + Math.floor(Math.random() * 2), slotOrder.length);
+  const slots = shuffle(slotOrder.map((_, index) => index)).slice(0, updateCount);
+  const selectedSlots = new Set(slots);
+  const retainedWorks = new Set(
+    slotOrder.filter((_, index) => !selectedSlots.has(index)),
+  );
+  const candidates = uniqueWorkIndices.filter((index) => !retainedWorks.has(index));
+  const replacements = findReplacementOrder(slots, slotOrder, candidates);
+
+  if (!replacements) return slotOrder;
+
+  const nextOrder = [...slotOrder];
+  slots.forEach((slot, index) => {
+    nextOrder[slot] = replacements[index];
+  });
+  return nextOrder;
+}
 
 interface GridTileProps {
   works: ArchiveWork[];
@@ -32,11 +80,7 @@ interface GridTileProps {
   onImageLoad: (id: string) => void;
 }
 
-/**
- * Keeps all tile image layers permanently mounted and decoded so swapping
- * NEVER flashes blank: the previous image stays solid underneath while the
- * incoming image dissolves gently on top.
- */
+/** Keeps all tile image layers mounted so image changes use already-loaded layers. */
 function GridTile({
   works,
   activeWork,
@@ -94,21 +138,18 @@ function GridTile({
   );
 }
 
-/**
- * Centered 3×2 archival grid displaying tall images cropped cleanly to squares.
- * Rotates 2–3 tiles every ~3.2s with a slow, seamless crossfade over the old image.
- */
 export function ArchiveGrid({ works, onSelectWork, paused = false }: ArchiveGridProps) {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
-  const [slotOrder, setSlotOrder] = useState<number[]>(() => works.map((_, index) => index));
+  const uniqueWorkIndices = useMemo(() => getUniqueWorkIndices(works), [works]);
+  const [slotOrder, setSlotOrder] = useState<number[]>(() =>
+    uniqueWorkIndices.slice(0, GRID_TILE_COUNT),
+  );
   const [isHovered, setIsHovered] = useState(false);
-  const stepRef = useRef(0);
 
   useEffect(() => {
-    setSlotOrder(works.map((_, index) => index));
-    stepRef.current = 0;
-  }, [works]);
+    setSlotOrder(uniqueWorkIndices.slice(0, GRID_TILE_COUNT));
+  }, [uniqueWorkIndices]);
 
   const handleImageError = (id: string) => {
     setFailedImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
@@ -119,33 +160,22 @@ export function ArchiveGrid({ works, onSelectWork, paused = false }: ArchiveGrid
   };
 
   useEffect(() => {
-    if (paused || isHovered || works.length < 2) return;
+    if (paused || isHovered || uniqueWorkIndices.length < 2) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     // Wait until all valid images have decoded once so rotations never show a blank tile
-    const readyToRotate = works.every(
-      (item) => !item.imageSrc || loadedImages[item.id] || failedImages[item.id]
-    );
+    const readyToRotate = uniqueWorkIndices.every((index) => {
+      const item = works[index];
+      return !item.imageSrc || loadedImages[item.id] || failedImages[item.id];
+    });
     if (!readyToRotate) return;
 
     const timer = window.setInterval(() => {
-      const group = ROTATION_GROUPS[stepRef.current % ROTATION_GROUPS.length];
-      stepRef.current += 1;
-
-      setSlotOrder((prev) => {
-        if (group.some((slot) => slot >= prev.length)) return prev;
-        const next = [...prev];
-        const firstValue = prev[group[0]];
-        for (let i = 0; i < group.length - 1; i += 1) {
-          next[group[i]] = prev[group[i + 1]];
-        }
-        next[group[group.length - 1]] = firstValue;
-        return next;
-      });
+      setSlotOrder((previous) => getNextSlotOrder(previous, uniqueWorkIndices));
     }, ROTATION_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
-  }, [paused, isHovered, works, loadedImages, failedImages]);
+  }, [paused, isHovered, works, uniqueWorkIndices, loadedImages, failedImages]);
 
   return (
     <section

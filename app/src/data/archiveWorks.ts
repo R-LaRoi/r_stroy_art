@@ -30,6 +30,11 @@ export const guardians = [
   'https://github.com/user-attachments/assets/8e908a02-eb70-48a3-a2b0-8bf0a8717d0c',
   'https://github.com/user-attachments/assets/2befb9f4-7eb7-40b5-a3fb-2f7abcbb0570',
   'https://github.com/user-attachments/assets/4fae13fb-8b9d-4e70-bae7-96497993ffd5',
+  'https://github.com/user-attachments/assets/e1eadf1c-032f-457c-9741-4265053405c7',
+  'https://github.com/user-attachments/assets/73f108e3-81b9-43eb-bcb4-fecad685dfbb',
+  'https://github.com/user-attachments/assets/b214edde-95b9-45df-a856-cf0e4348263f',
+  'https://github.com/user-attachments/assets/9dd06ff3-d23f-40f0-990d-90d327954dde',
+  'https://github.com/user-attachments/assets/48fcb940-81c6-43b2-bb53-4c92bfbf78c6',
 ];
 
 export const GRID_WORKS: ArchiveWork[] = guardians.map((url, index) => {
@@ -47,7 +52,7 @@ export const GRID_WORKS: ArchiveWork[] = guardians.map((url, index) => {
     imageSrc: url,
     svgVariant: index % 2 === 0 ? 'draped-portrait' : 'lavender-silk',
     alt: `Rachel Stroy ${num}`,
-    note: `Guardian plate ${num} from the rotating 3×2 index.`,
+    note: `Guardian plate ${num} from the rotating 3×3 index.`,
   };
 });
 
@@ -87,4 +92,37 @@ export const STACK_WORKS: ArchiveWork[] = STACK_IMAGE_URLS.map((url, index) => {
   };
 });
 
-export const ALL_WORKS: ArchiveWork[] = [...GRID_WORKS, ...STACK_WORKS];
+export const GUARDIANS_STACK_URLS = [
+  'https://github.com/user-attachments/assets/4bc7ef42-d61a-470c-a33c-3095ffd317db',
+  'https://github.com/user-attachments/assets/c7049cee-73ce-4517-97bd-02868a4b838a',
+  'https://github.com/user-attachments/assets/2ab8c176-96b4-4205-8881-eeef68dda900',
+  'https://github.com/user-attachments/assets/8e908a02-eb70-48a3-a2b0-8bf0a8717d0c',
+  'https://github.com/user-attachments/assets/2befb9f4-7eb7-40b5-a3fb-2f7abcbb0570',
+];
+
+export const GUARDIANS_STACK_WORKS: ArchiveWork[] = GUARDIANS_STACK_URLS.map((url, index) => {
+  const plateNum = String(GRID_WORKS.length + STACK_WORKS.length + index + 1).padStart(2, '0');
+  const displayNum = String(index + 1).padStart(2, '0');
+
+  return {
+    id: `guardians-stack-${displayNum}`,
+    plateNumber: plateNum,
+    title: 'Guardians',
+    year: '2020',
+    medium: 'Charcoal and ink on paper',
+    dimensions: '56 × 76 cm',
+    edition: 'Rachel Stroy',
+    section: 'stack',
+    imageSrc: url,
+    svgVariant: index % 2 === 0 ? 'umber-study' : 'slate-horizon',
+    alt: `Guardians — Charcoal and ink on paper, 2020 (plate ${displayNum})`,
+    note: 'Charcoal and ink on paper, 2020.',
+    overlayCaption: 'Guardians',
+  };
+});
+
+export const ALL_WORKS: ArchiveWork[] = [
+  ...GRID_WORKS,
+  ...STACK_WORKS,
+  ...GUARDIANS_STACK_WORKS,
+];

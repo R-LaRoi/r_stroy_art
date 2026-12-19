@@ -10,7 +10,13 @@ import { ArchiveGrid } from './src/components/ArchiveGrid';
 import { NavigationHeader } from './src/components/NavigationHeader';
 import { VerticalImageStack } from './src/components/VerticalImageStack';
 import { WorkLightbox } from './src/components/WorkLightbox';
-import { ALL_WORKS, GRID_WORKS, STACK_WORKS, type ArchiveWork } from './src/data/archiveWorks';
+import {
+  ALL_WORKS,
+  GRID_WORKS,
+  GUARDIANS_STACK_WORKS,
+  STACK_WORKS,
+  type ArchiveWork,
+} from './src/data/archiveWorks';
 
 export default function App() {
   const [selectedWork, setSelectedWork] = useState<ArchiveWork | null>(null);
@@ -58,12 +64,22 @@ export default function App() {
         <ArchiveGrid works={GRID_WORKS} onSelectWork={setSelectedWork} />
 
         {/* Component 3: Centered single-column vertical image stack */}
-        <VerticalImageStack works={STACK_WORKS} onSelectWork={setSelectedWork} />
+        <VerticalImageStack
+          works={STACK_WORKS}
+          onSelectWork={setSelectedWork}
+          sectionLabel="Thirty Thousand Five Sixty Two"
+        />
+
+        <VerticalImageStack
+          works={GUARDIANS_STACK_WORKS}
+          onSelectWork={setSelectedWork}
+          sectionLabel="Guardians"
+        />
       </main>
 
       <footer className="mx-auto max-w-[460px] px-6 sm:px-0 py-14 flex items-center justify-between text-xs sm:text-[13px] text-neutral-500 border-t border-neutral-200/80 mt-10">
-        <span>Mallow Archive</span>
-        <span className="tabular-nums">est. 2023</span>
+        <span>Rachel Stroy</span>
+        <span className="tabular-nums">est. 2020</span>
       </footer>
 
       {/* Atmospheric bottom fade echoing the editorial template */}

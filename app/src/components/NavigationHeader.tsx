@@ -58,9 +58,9 @@ export function NavigationHeader({ onAboutClick }: NavigationHeaderProps) {
   };
 
   // Shrink smoothly from oversized hero display to compact fixed overlay wordmark
-  const minScale = isCompactViewport ? 0.36 : 0.2;
+  const minScale = isCompactViewport ? 0.29 : 0.16;
   const scale = 1 - progress * (1 - minScale);
-  const translateY = progress * (isCompactViewport ? -1 : -1);
+  const translateY = progress * -1;
   const wordmarkTop = isCompactViewport ? 14 : 12;
 
   return (
@@ -73,7 +73,7 @@ export function NavigationHeader({ onAboutClick }: NavigationHeaderProps) {
           <button
             type="button"
             onClick={handleScrollTop}
-            className="pointer-events-auto text-sm sm:text-[15px] tracking-[0.01em] whitespace-nowrap shrink-0 cursor-pointer hover:opacity-65 transition-opacity duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="pointer-events-auto text-sm sm:text-[10px] tracking-[0.01em] whitespace-nowrap shrink-0 cursor-pointer hover:opacity-65 transition-opacity duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             est. 2020
           </button>
@@ -81,7 +81,7 @@ export function NavigationHeader({ onAboutClick }: NavigationHeaderProps) {
           <button
             type="button"
             onClick={onAboutClick}
-            className="pointer-events-auto text-sm sm:text-[15px] tracking-[0.01em] whitespace-nowrap shrink-0 cursor-pointer hover:opacity-65 transition-opacity duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="pointer-events-auto text-sm sm:text-[10px] tracking-[0.01em] whitespace-nowrap shrink-0 cursor-pointer hover:opacity-65 transition-opacity duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             About
           </button>
@@ -102,8 +102,8 @@ export function NavigationHeader({ onAboutClick }: NavigationHeaderProps) {
               event.preventDefault();
               handleScrollTop();
             }}
-            aria-label="Mallow Archive — return to top"
-            className="block text-center font-display font-normal uppercase text-[clamp(2.85rem,8.8vw,7.4rem)] leading-[0.89] tracking-[-0.02em] select-none hover:opacity-80 transition-opacity duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-8 focus-visible:outline-white"
+            aria-label="RACHEL STROY — return to top"
+            className="block text-center font-display boldonse-regular uppercase text-[clamp(2.85rem,9vw,7.5rem)] leading-[1.05] tracking-[-0.02em] select-none hover:opacity-80 transition-opacity duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-8 focus-visible:outline-white"
           >
             <span className="block whitespace-nowrap">RACHEL</span>
             <span className="block whitespace-nowrap">STROY</span>
@@ -115,7 +115,7 @@ export function NavigationHeader({ onAboutClick }: NavigationHeaderProps) {
       <div
         id="top"
         aria-hidden="true"
-        className="w-full h-[clamp(124px,18vw,236px)]"
+        className="w-full h-[clamp(150px,22vw,290px)]"
       />
     </>
   );

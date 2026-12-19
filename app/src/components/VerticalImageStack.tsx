@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import type { ArchiveWork } from '../data/archiveWorks';
 import { ArchivalPlateSvg } from './ArchivalPlateSvg';
@@ -5,6 +7,7 @@ import { ArchivalPlateSvg } from './ArchivalPlateSvg';
 interface VerticalImageStackProps {
   works: ArchiveWork[];
   onSelectWork: (work: ArchiveWork) => void;
+  sectionLabel?: string;
 }
 
 /**
@@ -12,7 +15,11 @@ interface VerticalImageStackProps {
  * with a crisp small gap between frames and a single caption pinned at the
  * bottom of the viewport until the vertical scroll completes.
  */
-export function VerticalImageStack({ works, onSelectWork }: VerticalImageStackProps) {
+export function VerticalImageStack({
+  works,
+  onSelectWork,
+  sectionLabel = 'Portrait print archive',
+}: VerticalImageStackProps) {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const handleImageError = (id: string) => {
@@ -23,8 +30,8 @@ export function VerticalImageStack({ works, onSelectWork }: VerticalImageStackPr
 
   return (
     <section
-      aria-label="Portrait print archive"
-      className="relative w-full px-6 sm:px-10 pb-12"
+      aria-label={sectionLabel}
+      className="relative w-full px-6 sm:px-10 pb-24 sm:pb-32"
     >
       <div className="relative mx-auto w-[85%] sm:w-full max-w-[390px]">
         <div className="flex flex-col gap-1.5">
@@ -46,7 +53,7 @@ export function VerticalImageStack({ works, onSelectWork }: VerticalImageStackPr
                       referrerPolicy="no-referrer"
                       loading={index < 2 ? 'eager' : 'lazy'}
                       onError={() => handleImageError(work.id)}
-                      className={`block w-full h-auto ${work.cropScale ?? ''} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]`}
+                      className="block w-full h-auto"
                     />
                   ) : (
                     <div className="aspect-[3/4] w-full">

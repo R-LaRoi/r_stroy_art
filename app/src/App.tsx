@@ -9,7 +9,13 @@ import { ArchiveGrid } from './components/ArchiveGrid';
 import { NavigationHeader } from './components/NavigationHeader';
 import { VerticalImageStack } from './components/VerticalImageStack';
 import { WorkLightbox } from './components/WorkLightbox';
-import { ALL_WORKS, GRID_WORKS, STACK_WORKS, type ArchiveWork } from './data/archiveWorks';
+import {
+  ALL_WORKS,
+  GRID_WORKS,
+  GUARDIANS_STACK_WORKS,
+  STACK_WORKS,
+  type ArchiveWork,
+} from './data/archiveWorks';
 
 export default function App() {
   const [selectedWork, setSelectedWork] = useState<ArchiveWork | null>(null);
@@ -54,14 +60,29 @@ export default function App() {
 
       <main>
         {/* Component 2: 3×2 archival grid */}
-        <ArchiveGrid works={GRID_WORKS} onSelectWork={setSelectedWork} />
+        <ArchiveGrid
+          works={GRID_WORKS}
+          onSelectWork={setSelectedWork}
+          paused={Boolean(selectedWork) || aboutOpen}
+        />
 
-        {/* Component 3: Centered single-column vertical image stack */}
-        <VerticalImageStack works={STACK_WORKS} onSelectWork={setSelectedWork} />
+        {/* Component 3: Centered single-column vertical image stack (Thirty Thousand Five Sixty Two) */}
+        <VerticalImageStack
+          works={STACK_WORKS}
+          onSelectWork={setSelectedWork}
+          sectionLabel="Thirty Thousand Five Sixty Two"
+        />
+
+        {/* Separate single-column vertical image stack (Guardians) */}
+        <VerticalImageStack
+          works={GUARDIANS_STACK_WORKS}
+          onSelectWork={setSelectedWork}
+          sectionLabel="Guardians"
+        />
       </main>
 
-      <footer className="mx-auto max-w-[460px] px-6 sm:px-0 py-14 flex items-center justify-between text-xs sm:text-[13px] text-neutral-500 border-t border-neutral-200/80 mt-10">
-        <span>Mallow Archive</span>
+      <footer className="mx-auto w-[85%] sm:w-full max-w-[390px] px-2 sm:px-0 py-14 flex items-center justify-between text-xs sm:text-[13px] text-neutral-500 border-t border-neutral-200/80 mt-10">
+        <span>RACHEL STROY</span>
         <span className="tabular-nums">est. 2023</span>
       </footer>
 
