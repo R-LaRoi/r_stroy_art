@@ -42,11 +42,11 @@ export const GRID_WORKS: ArchiveWork[] = guardians.map((url, index) => {
     year: '2025',
     medium: 'Archival study',
     dimensions: 'Variable',
-    edition: 'Mallow Archive',
+    edition: 'Rachel Stroy',
     section: 'grid',
     imageSrc: url,
     svgVariant: index % 2 === 0 ? 'draped-portrait' : 'lavender-silk',
-    alt: `Mallow Archive grid study ${num}`,
+    alt: `Rachel Stroy ${num}`,
     note: `Guardian plate ${num} from the rotating 3×2 index.`,
   };
 });
@@ -77,7 +77,7 @@ export const STACK_WORKS: ArchiveWork[] = STACK_IMAGE_URLS.map((url, index) => {
     year: '2020',
     medium: 'Charcoal and ink on paper',
     dimensions: '56 × 76 cm',
-    edition: 'Mallow Archive',
+    edition: 'Rachel Stroy',
     section: 'stack',
     imageSrc: url,
     svgVariant: index % 2 === 0 ? 'umber-study' : 'slate-horizon',
