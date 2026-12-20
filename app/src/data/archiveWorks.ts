@@ -21,6 +21,7 @@ export interface ArchiveWork {
   cropScale?: string;
   /** Optional subtle dark archival caption overlay for featured stack plates */
   overlayCaption?: string;
+  essay?: string[];
 }
 
 export const guardians = [
@@ -45,14 +46,14 @@ export const GRID_WORKS: ArchiveWork[] = guardians.map((url, index) => {
     plateNumber: num,
     title: `Guardian ${num}`,
     year: '2025',
-    medium: 'Archival study',
-    dimensions: 'Variable',
+    medium: 'Charcoal, ink on paper',
+    dimensions: '96 × 30 in (243.8 × 76.2 cm)',
     edition: 'Rachel Stroy',
     section: 'grid',
     imageSrc: url,
     svgVariant: index % 2 === 0 ? 'draped-portrait' : 'lavender-silk',
     alt: `Rachel Stroy ${num}`,
-    note: `Guardian plate ${num} from the rotating 3×3 index.`,
+    note: `Guardian image ${num} from the rotating 3×3 index.`,
   };
 });
 
@@ -71,6 +72,14 @@ const STACK_IMAGE_URLS = [
   'https://github.com/user-attachments/assets/ea073580-1f81-4013-8a44-b98144e4d799',
 ];
 
+export const THIRTY_THOUSAND_ESSAY: string[] = [
+  'Thirty Thousand Five Sixty Two is a series of 30 large scale charcoal and paper drawings inspired by a patchwork of poetry carefully stitched together on Meshell Ndegeocello\'s "Akel Dama."',
+  'The words of poet Etheridge Knight serve as the point of departure for Story\'s excavation of belonging, connection, and relationship in the lived experience of incarceration. Story\'s black men—with their contorted limbs, super-saturated skin tones, and grotesquely chiseled features—confront our assumptions about the incarcerated, critique our erasure of their existence, and challenge us to restore their places in our family trees.',
+  'The series grapples with the psychological impact of being identified as a number and the resulting erasure of identity. The work also delves into the social significance of kinship and the deterioration of family structures due to mass incarceration.',
+  'Story references poetry, letter writing, and genealogy to establish the significance of narrative as artifact for the incarcerated. Her men demand that we see them, hear them, and speak back to them beyond the barriers of prison walls.',
+  'Story undertook the series during the global COVID19 shelter in place mandate, during which time, her personal experience of acute isolation and loneliness, amplified the necessity for human community, connection, and communication.',
+];
+
 export const STACK_WORKS: ArchiveWork[] = STACK_IMAGE_URLS.map((url, index) => {
   const plateNum = String(GRID_WORKS.length + index + 1).padStart(2, '0');
   const displayNum = String(index + 1).padStart(2, '0');
@@ -80,15 +89,16 @@ export const STACK_WORKS: ArchiveWork[] = STACK_IMAGE_URLS.map((url, index) => {
     plateNumber: plateNum,
     title: 'Thirty Thousand Five Sixty Two',
     year: '2020',
-    medium: 'Charcoal and ink on paper',
-    dimensions: '56 × 76 cm',
+    medium: 'Charcoal, ink on paper',
+    dimensions: '48 × 24 in. (121.9 × 61 cm)',
     edition: 'Rachel Stroy',
     section: 'stack',
     imageSrc: url,
     svgVariant: index % 2 === 0 ? 'umber-study' : 'slate-horizon',
-    alt: `Thirty Thousand Five Sixty Two — Charcoal and ink on paper, 2020 (plate ${displayNum})`,
+    alt: `Thirty Thousand Five Sixty Two — Charcoal and ink on paper, 2020 (image ${displayNum})`,
     note: 'Charcoal and ink on paper, 2020.',
     overlayCaption: 'Thirty Thousand Five Sixty Two',
+    essay: THIRTY_THOUSAND_ESSAY,
   };
 });
 
@@ -109,13 +119,13 @@ export const GUARDIANS_STACK_WORKS: ArchiveWork[] = GUARDIANS_STACK_URLS.map((ur
     plateNumber: plateNum,
     title: 'Guardians',
     year: '2020',
-    medium: 'Charcoal and ink on paper',
-    dimensions: '56 × 76 cm',
+    medium: 'Charcoal, ink on paper',
+    dimensions: '96 × 30 in (243.8 × 76.2 cm)',
     edition: 'Rachel Stroy',
     section: 'stack',
     imageSrc: url,
     svgVariant: index % 2 === 0 ? 'umber-study' : 'slate-horizon',
-    alt: `Guardians — Charcoal and ink on paper, 2020 (plate ${displayNum})`,
+    alt: `Guardians — Charcoal and ink on paper, 2020 (image ${displayNum})`,
     note: 'Charcoal and ink on paper, 2020.',
     overlayCaption: 'Guardians',
   };

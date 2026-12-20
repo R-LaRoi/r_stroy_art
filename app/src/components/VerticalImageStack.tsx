@@ -43,7 +43,7 @@ export function VerticalImageStack({
                 <button
                   type="button"
                   onClick={() => onSelectWork(work)}
-                  aria-label={`Inspect plate ${work.plateNumber}: ${work.title}`}
+                  aria-label={`Inspect image ${work.plateNumber}: ${work.title}`}
                   className="group relative block w-full overflow-hidden bg-neutral-100 cursor-pointer text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-neutral-900"
                 >
                   {showImage ? (

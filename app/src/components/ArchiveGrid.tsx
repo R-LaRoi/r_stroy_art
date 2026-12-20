@@ -45,7 +45,7 @@ function GridTile({
     <button
       type="button"
       onClick={() => onSelect(activeWork)}
-      aria-label={`Open plate ${activeWork.plateNumber}: ${activeWork.title}`}
+      aria-label={`Open image ${activeWork.plateNumber}: ${activeWork.title}`}
       className="group relative aspect-square w-full overflow-hidden bg-neutral-100 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-neutral-900"
     >
       <div className="relative h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
