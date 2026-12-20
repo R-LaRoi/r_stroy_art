@@ -80,7 +80,7 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
         </div>
 
         <div className="mt-7 pt-5 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 font-serif text-[13px] sm:text-sm text-neutral-600">
-          <span>New York &amp; New York· By appointment</span>
+          <span>New York, NY</span>
           <a
             href="mailto:contact@rachelstroy.com"
             className="text-neutral-950 underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-950 transition-colors"

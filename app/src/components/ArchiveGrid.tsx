@@ -21,6 +21,50 @@ const ROTATION_GROUPS: number[][] = [
   [0, 4],
 ];
 
+function getNextSlotOrder(
+  slotOrder: number[],
+  poolLength: number,
+  group: number[],
+  nextWorkIndex: number,
+) {
+  const slots = group.filter((slot) => slot < slotOrder.length);
+  const nextOrder = [...slotOrder];
+
+  if (poolLength <= slotOrder.length) {
+    const firstValue = slotOrder[slots[0]];
+    for (let index = 0; index < slots.length - 1; index += 1) {
+      nextOrder[slots[index]] = slotOrder[slots[index + 1]];
+    }
+    if (slots.length > 0) {
+      nextOrder[slots[slots.length - 1]] = firstValue;
+    }
+    return { slotOrder: nextOrder, nextWorkIndex };
+  }
+
+  const selectedSlots = new Set(slots);
+  const usedWorkIndices = new Set(
+    slotOrder.filter((_, index) => !selectedSlots.has(index)),
+  );
+  let candidateIndex = nextWorkIndex;
+
+  for (const slot of slots) {
+    for (let attempt = 0; attempt < poolLength; attempt += 1) {
+      const candidate = candidateIndex % poolLength;
+      candidateIndex = (candidateIndex + 1) % poolLength;
+
+      if (usedWorkIndices.has(candidate) || candidate === slotOrder[slot]) {
+        continue;
+      }
+
+      nextOrder[slot] = candidate;
+      usedWorkIndices.add(candidate);
+      break;
+    }
+  }
+
+  return { slotOrder: nextOrder, nextWorkIndex: candidateIndex };
+}
+
 interface GridTileProps {
   pool: ArchiveWork[];
   activeWork: ArchiveWork;
@@ -94,15 +138,20 @@ function GridTile({
 export function ArchiveGrid({ works, onSelectWork, paused = false }: ArchiveGridProps) {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
-  const pool = useMemo(() => works.slice(0, VISIBLE_TILE_COUNT), [works]);
+  const pool = useMemo(() => works, [works]);
   const [slotOrder, setSlotOrder] = useState<number[]>(() =>
-    pool.map((_, index) => index),
+    pool.slice(0, VISIBLE_TILE_COUNT).map((_, index) => index),
   );
+  const slotOrderRef = useRef(slotOrder);
+  const nextWorkIndexRef = useRef(Math.min(VISIBLE_TILE_COUNT, pool.length));
   const [isHovered, setIsHovered] = useState(false);
   const stepRef = useRef(0);
 
   useEffect(() => {
-    setSlotOrder(pool.map((_, index) => index));
+    const initialOrder = pool.slice(0, VISIBLE_TILE_COUNT).map((_, index) => index);
+    slotOrderRef.current = initialOrder;
+    nextWorkIndexRef.current = Math.min(VISIBLE_TILE_COUNT, pool.length);
+    setSlotOrder(initialOrder);
     stepRef.current = 0;
   }, [pool]);
 
@@ -127,18 +176,15 @@ export function ArchiveGrid({ works, onSelectWork, paused = false }: ArchiveGrid
     const timer = window.setInterval(() => {
       const group = ROTATION_GROUPS[stepRef.current % ROTATION_GROUPS.length];
       stepRef.current += 1;
-
-      setSlotOrder((previous) => {
-        if (group.some((slot) => slot >= previous.length)) return previous;
-
-        const next = [...previous];
-        const firstValue = previous[group[0]];
-        for (let index = 0; index < group.length - 1; index += 1) {
-          next[group[index]] = previous[group[index + 1]];
-        }
-        next[group[group.length - 1]] = firstValue;
-        return next;
-      });
+      const next = getNextSlotOrder(
+        slotOrderRef.current,
+        pool.length,
+        group,
+        nextWorkIndexRef.current,
+      );
+      slotOrderRef.current = next.slotOrder;
+      nextWorkIndexRef.current = next.nextWorkIndex;
+      setSlotOrder(next.slotOrder);
     }, ROTATION_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
